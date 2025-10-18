@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Idade 🔞</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgb(111, 103, 223);
+      text-align: center;
+      padding: 50px;
+    }
+    input {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 200px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      background-color: #b30059;
+      color: white;
+      cursor: pointer;
+    }
+    #mensagem {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Verificação de Idade 🔞</h1>
+
+  <form id="formIdade">
+    <div>
+      <label for="idade">Idade:</label><br>
+      <input type="number" id="idade" min="1" max="120" required>
+    </div>
+    <br>
+    <div>
+      <label for="documento">CPF ou RG:</label><br>
+      <input type="text" id="documento" required>
+    </div>
+    <br>
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="mensagem"></div>
+
+  <script>
+    const form = document.getElementById('formIdade');
+    const mensagem = document.getElementById('mensagem');
+
+    function escurecerTela() {
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed';
+      overlay.style.top = 0;
+      overlay.style.left = 0;
+      overlay.style.width = '100%';
+      overlay.style.height = '100%';
+      overlay.style.backgroundColor = 'black';
+      overlay.style.opacity = 0.9;
+      overlay.style.zIndex = 9999;
+      document.body.appendChild(overlay);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idade = Number(document.getElementById('idade').value);
+      const documento = document.getElementById('documento').value.trim();
+
+      if (!documento || documento.length < 5) {
+        mensagem.style.color = 'red';
+        mensagem.textContent = '🚫 Documento inválido!';
+        return;
+      }
+
+      if (idade < 18) {
+        mensagem.style.color = 'red';
+        mensagem.textContent = '🚫 Você é menor de idade!';
+        escurecerTela();
+      } else if (idade >= 18 && idade <= 65) {
+        mensagem.style.color = 'green';
+        mensagem.textContent = '✅ Acesso liberado! Divirta-se!';
+        // Redireciona para site (exemplo)
+        setTimeout(() => {
+          window.open('https://www.clickjogos.com.br', '_blank');
+        }, 1000);
+      } else {
+        mensagem.style.color = 'Black';
+        mensagem.textContent = '🎉 Aproveite a aposentadoria!';
+        escurecerTela();
+        function validarCPF(cpf) {
+    // Remove caracteres não numéricos
+    cpf = cpf.replace(/\D/g, '');
+
+    // Verifica se tem 11 dígitos
+    if (cpf.length !== 11) return false;
+
+    // Evita CPFs com todos os dígitos iguais
+    if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+    // Calcula o primeiro dígito verificador
+    let soma1 = 0;
+    for (let i = 0; i < 9; i++) {
+        soma1 += parseInt(cpf[i]) * (10 - i);
+    }
+    let resto1 = soma1 % 11;
+    let digito1 = (resto1 < 2) ? 0 : 11 - resto1;
+
+    // Calcula o segundo dígito verificador
+    let soma2 = 0;
+    for (let i = 0; i < 9; i++) {
+        soma2 += parseInt(cpf[i]) * (11 - i);
+    }
+    soma2 += digito1 * 2;
+    let resto2 = soma2 % 11;
+    let digito2 = (resto2 < 2) ? 0 : 11 - resto2;
+
+    // Verifica se os dígitos calculados batem com os do CPF
+    return cpf[9] == digito1 && cpf[10] == digito2;
+}
+
+// Exemplo de uso
+const cpfTeste = "123.456.789-09";
+if (validarCPF(cpfTeste)) {
+    console.log("CPF válido numericamente");
+} else {
+    console.log("CPF inválido");
+}
+
+      }
+    });
+    
+  </script>
+
+</body>
+</html>

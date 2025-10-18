@@ -31,6 +31,35 @@ footer {
  text-align: center;
  padding: 1rem;
 }
+nav a.ativo {
+  border-bottom: 2px solid #fff;
+}
+.dark {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+.dark header, .dark footer {
+  background-color: #222;
+}
+#modoBtn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#mensagemBtn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;  
+  } 
 
   </style>
 </head>
@@ -42,13 +71,19 @@ footer {
  <a href="#projetos">Projetos</a>
  <a href="#contato">Contato</a>
  </nav>
+ 
  </header>
  <section id="sobre">
+  <button id="modoBtn">🌙 Modo Escuro</button>
+  <button id="mensagemBtn">Mensagem do dia</button>
+
  <h2>Sobre mim</h2>
  <p>Sou estudante de Sistemas de Informação (2º semestre) e tenho grande interesse na área de tecnologia e programação. Dedico-me diariamente a aprender algo novo, buscando sempre aprimorar minhas habilidades técnicas e expandir meu conhecimento. Já concluí cursos em plataformas reconhecidas, como Alura e com o professor Gustavo Guanabara, o que me proporcionou uma base sólida em diferentes linguagens e conceitos de programação.
 
 Além disso, possuo um bom nível de inglês, o que amplia minha capacidade de acessar conteúdos técnicos, documentações e materiais de estudo internacionais. Tenho como objetivo evoluir constantemente e construir uma carreira sólida na área de desenvolvimento e tecnologia, unindo aprendizado contínuo e prática profissional.</p>
- </section>
+
+</section>
+
  <section id="projetos">
  <h2>Meus Projetos</h2>
 <a href="https://github.com/Ricardovianadev/Clima-em-Tempo-Real.git" target="_blank">
@@ -79,5 +114,29 @@ Lista de Compras
  <footer>
  <p>© 2025 Ricardo Viana</p>
  </footer>
+
+ <script>
+  const botao = document.getElementById('modoBtn');
+botao.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  botao.textContent = document.body.classList.contains('dark') 
+    ? '☀️ Modo Claro' 
+    : '🌙 Modo Escuro';
+});
+
+const button = document.getElementById('mensagemBtn');
+button.addEventListener('click', () => {
+  const mensagens = [
+    "Acredite em si mesmo e todo o resto virá naturalmente.",
+    "O sucesso é a soma de pequenos esforços repetidos dia após dia.",
+    "A única maneira de fazer um excelente trabalho é amar o que você faz.",
+    "Não espere por oportunidades, crie-as.",
+    "A jornada de mil milhas começa com um único passo."
+  ];
+  const mensagemAleatoria = mensagens[Math.floor(Math.random() * mensagens.length)];
+  alert(mensagemAleatoria);  })
+
+
+ </script>
 </body>
 </html>

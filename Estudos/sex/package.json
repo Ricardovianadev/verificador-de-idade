@@ -184,5 +184,13 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ricardovianadev/ricardo-viana-site.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ricardovianadev/ricardo-viana-site/issues"
+  },
+  "homepage": "https://github.com/Ricardovianadev/ricardo-viana-site#readme"
 }
